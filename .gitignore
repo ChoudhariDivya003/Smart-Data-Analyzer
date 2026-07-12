@@ -1,0 +1,23 @@
+# Virtual Environment
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Streamlit Cache
+.streamlit/
+
+# macOS
+.DS_Store
+
+# VS Code Settings
+.vscode/
+
+# Reports
+reports/*.pdf
+reports/*.xlsx
+reports/*.csv
+
+# Environment Variables
+.env
