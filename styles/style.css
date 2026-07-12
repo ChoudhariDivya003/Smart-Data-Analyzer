@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* -----------------------
+GLOBAL
+------------------------*/
+
+html,
+body,
+[data-testid="stAppViewContainer"]{
+    font-family: 'Poppins', sans-serif;
+    background:#111827;
+}
+
+/* Main app */
+
+.stApp{
+    background:#111827;
+}
+
+/* Content area */
+
+.main .block-container{
+
+    max-width:1300px;
+
+    padding-top:2rem;
+
+    padding-left:3rem;
+
+    padding-right:3rem;
+
+    color:white;
+}
+
+/* Headings */
+
+h1,h2,h3,h4,h5,h6{
+
+    color:white !important;
+
+    font-weight:700;
+}
+
+/* Paragraph */
+
+p,
+li,
+span,
+label,
+div{
+
+    color:#E5E7EB;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"]{
+
+    background:#0F172A;
+}
+
+[data-testid="stSidebar"] *{
+
+    color:white;
+}
+
+/* Buttons */
+
+.stButton>button{
+
+    width:100%;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(90deg,#2563EB,#06B6D4);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    padding:12px;
+
+    transition:.3s;
+}
+
+.stButton>button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(37,99,235,.45);
+}
+
+/* Images */
+
+img{
+
+    border-radius:20px;
+}
+
+/* Hide Streamlit */
+
+/* header{
+
+    visibility:hidden;
+} */
+
+footer{
+
+    visibility:hidden;
+}
