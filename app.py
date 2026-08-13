@@ -20,7 +20,7 @@ st.set_page_config(
 # LOAD CSS
 # =========================================================
 
-with open("styles/style.css") as css:
+with open("styles/style.css", encoding="utf-8") as css:
     st.markdown(
         f"<style>{css.read()}</style>",
         unsafe_allow_html=True
@@ -55,6 +55,10 @@ with st.sidebar:
     )
 
     st.markdown("---")
+
+    # -----------------------------------------------------
+    # Main Navigation
+    # -----------------------------------------------------
 
     st.page_link(
         "app.py",
@@ -135,6 +139,10 @@ if "cleaned_df" not in st.session_state:
         "to start analyzing your data."
     )
 
+    # -----------------------------------------------------
+    # Introduction Cards
+    # -----------------------------------------------------
+
     col1, col2, col3 = st.columns(3)
 
     with col1:
@@ -171,6 +179,10 @@ if "cleaned_df" not in st.session_state:
         )
 
     st.divider()
+
+    # -----------------------------------------------------
+    # Getting Started
+    # -----------------------------------------------------
 
     st.subheader(
         "🚀 Ready to get started?"
@@ -256,19 +268,108 @@ st.divider()
 
 
 # =========================================================
-# QUICK ACTIONS
+# ANALYSIS WORKFLOW
 # =========================================================
 
 st.subheader(
-    "⚡ Quick Actions"
+    "🚀 Analysis Workflow"
 )
 
-col1, col2, col3, col4 = st.columns(4)
+st.markdown(
+    """
+    Follow these steps to get the most out of your dataset:
+    """
+)
+
+
+# ---------------------------------------------------------
+# Workflow Steps
+# ---------------------------------------------------------
+
+steps = [
+
+    (
+        "1",
+        "📂 Upload",
+        "Upload your CSV or Excel dataset."
+    ),
+
+    (
+        "2",
+        "🧹 Clean",
+        "Handle missing values, duplicates and data types."
+    ),
+
+    (
+        "3",
+        "📊 Analyze",
+        "Explore statistical summaries and distributions."
+    ),
+
+    (
+        "4",
+        "📈 Visualize",
+        "Create charts and explore patterns."
+    ),
+
+    (
+        "5",
+        "💡 Insights",
+        "Discover meaningful patterns and business insights."
+    ),
+
+    (
+        "6",
+        "📄 Export",
+        "Download your cleaned data and analysis reports."
+    )
+
+]
+
+
+for number, title, description in steps:
+
+    col1, col2, col3 = st.columns(
+        [0.6, 2, 6]
+    )
+
+    with col1:
+
+        st.markdown(
+            f"### {number}"
+        )
+
+    with col2:
+
+        st.markdown(
+            f"### {title}"
+        )
+
+    with col3:
+
+        st.markdown(
+            description
+        )
+
+    st.divider()
+
+
+# =========================================================
+# CONTINUE ANALYSIS
+# =========================================================
+
+st.subheader(
+    "➡️ Continue Analysis"
+)
+
+
+col1, col2, col3 = st.columns(3)
+
 
 with col1:
 
     if st.button(
-        "🧹 Clean Dataset",
+        "🧹 Go to Cleaning",
         use_container_width=True
     ):
 
@@ -280,7 +381,7 @@ with col1:
 with col2:
 
     if st.button(
-        "📊 Statistical Analysis",
+        "📊 Go to Statistics",
         use_container_width=True
     ):
 
@@ -292,24 +393,12 @@ with col2:
 with col3:
 
     if st.button(
-        "📈 Create Visualization",
+        "📈 Go to Visualization",
         use_container_width=True
     ):
 
         st.switch_page(
             "pages/Visualization.py"
-        )
-
-
-with col4:
-
-    if st.button(
-        "📄 Export Results",
-        use_container_width=True
-    ):
-
-        st.switch_page(
-            "pages/Export.py"
         )
 
 
@@ -324,13 +413,17 @@ st.subheader(
     "💡 Key Insights"
 )
 
+
 insights = generate_all_insights(
     df
 )
 
+
 if insights:
 
-    # Show first 5 insights on dashboard
+    # -----------------------------------------------------
+    # Show first 5 insights on Home page
+    # -----------------------------------------------------
 
     for insight in insights[:5]:
 
