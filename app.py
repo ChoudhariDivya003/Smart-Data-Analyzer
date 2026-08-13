@@ -1,9 +1,12 @@
 import streamlit as st
 from PIL import Image
 
-# ==========================================
+from utils.insights import generate_all_insights
+
+
+# =========================================================
 # PAGE CONFIGURATION
-# ==========================================
+# =========================================================
 
 st.set_page_config(
     page_title="Smart Data Analyzer",
@@ -12,203 +15,363 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ==========================================
+
+# =========================================================
 # LOAD CSS
-# ==========================================
+# =========================================================
 
-with open("styles/style.css") as f:
-    st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+with open("styles/style.css") as css:
+    st.markdown(
+        f"<style>{css.read()}</style>",
+        unsafe_allow_html=True
+    )
 
-# ==========================================
+
+# =========================================================
 # LOAD IMAGES
-# ==========================================
+# =========================================================
 
 logo = Image.open("assets/logo.png")
 banner = Image.open("assets/banner.png")
 
-# ==========================================
+
+# =========================================================
 # SIDEBAR
-# ==========================================
+# =========================================================
 
 with st.sidebar:
 
-    st.image(logo, width=180)
-
-    st.markdown(
-        """
-        <h2 style="text-align:center;color:white;margin-bottom:0;">
-            Smart Data Analyzer
-        </h2>
-        """,
-        unsafe_allow_html=True,
+    st.image(
+        logo,
+        width=180
     )
 
     st.markdown(
-        """
-        <p style="text-align:center;color:#94A3B8;font-size:14px;">
-            AI Powered Analytics Platform
-        </p>
-        """,
-        unsafe_allow_html=True,
+        "## Smart Data Analyzer"
     )
 
-    st.divider()
-
-    st.page_link("app.py", label="🏠 Home")
-    st.page_link("pages/Upload.py", label="📂 Upload Dataset")
-    st.page_link("pages/Cleaning.py", label="🧹 Data Cleaning")
-    st.page_link("pages/Statistics.py", label="📊 Statistics")
-    st.page_link("pages/Visualization.py", label="📈 Visualization")
-    st.page_link("pages/Insights.py", label="💡 Insights")
-
-    st.divider()
-
-    st.caption("Version 1.0")
-    st.caption("Made with ❤️ by Divya")
-
-# ==========================================
-# HERO BANNER
-# ==========================================
-
-st.image(banner, use_container_width=True)
-
-st.markdown("<br>", unsafe_allow_html=True)
-
-# ==========================================
-# HERO CONTENT
-# ==========================================
-
-left, right = st.columns([2.2, 1])
-
-with left:
-
-    st.markdown(
-        """
-        <h1 style="color:white;font-size:48px;margin-bottom:10px;">
-            Transform Raw Data Into
-            <span style="color:#38BDF8;">Business Insights</span>
-        </h1>
-        """,
-        unsafe_allow_html=True,
+    st.caption(
+        "AI Powered Analytics Platform"
     )
 
-    st.markdown(
-        """
-        <p style="font-size:20px;color:#CBD5E1;">
-            Upload your CSV or Excel datasets and instantly
-            clean, analyze, visualize and generate
-            meaningful business insights.
-        </p>
-        """,
-        unsafe_allow_html=True,
+    st.markdown("---")
+
+    st.page_link(
+        "app.py",
+        label="🏠 Home"
     )
 
-    st.button("🚀 Start Analyzing")
+    st.page_link(
+        "pages/Upload.py",
+        label="📂 Upload"
+    )
 
-with right:
+    st.page_link(
+        "pages/Cleaning.py",
+        label="🧹 Cleaning"
+    )
 
-    st.markdown("### 📌 Quick Overview")
+    st.page_link(
+        "pages/Statistics.py",
+        label="📊 Statistics"
+    )
 
-    st.write("✅ CSV & Excel Support")
+    st.page_link(
+        "pages/Visualization.py",
+        label="📈 Visualization"
+    )
 
-    st.write("✅ Interactive Charts")
+    st.page_link(
+        "pages/Insights.py",
+        label="💡 Insights"
+    )
 
-    st.write("✅ Automatic Statistics")
+    st.page_link(
+        "pages/Export.py",
+        label="📄 Export"
+    )
 
-    st.write("✅ Data Cleaning")
+    st.markdown("---")
 
-    st.write("✅ Business Insights")
+    st.caption(
+        "Smart Data Analyzer v1.0"
+    )
 
-    st.write("✅ Export Reports")
 
-# ==========================================
-# FEATURES
-# ==========================================
+# =========================================================
+# HERO SECTION
+# =========================================================
 
-st.markdown("<br>", unsafe_allow_html=True)
-
-st.markdown(
-    """
-    <h2 style="text-align:center;color:white;">
-        Core Features
-    </h2>
-    """,
-    unsafe_allow_html=True,
+st.image(
+    banner,
+    use_container_width=True
 )
 
-c1, c2, c3 = st.columns(3)
-
-with c1:
-    st.info("📂 **Upload Dataset**\n\nImport CSV and Excel files.")
-
-with c2:
-    st.info("🧹 **Clean Data**\n\nHandle duplicates and missing values.")
-
-with c3:
-    st.info("📊 **Statistics**\n\nAutomatic statistical summary.")
-
-c4, c5, c6 = st.columns(3)
-
-with c4:
-    st.info("📈 **Visualization**\n\nGenerate beautiful charts.")
-
-with c5:
-    st.info("💡 **Insights**\n\nDiscover business trends.")
-
-with c6:
-    st.info("📄 **Export**\n\nDownload reports instantly.")
-
-# ==========================================
-# WHY CHOOSE US
-# ==========================================
-
-st.markdown("<br>", unsafe_allow_html=True)
-
 st.markdown(
     """
-    <h2 style="text-align:center;color:white;">
-        Why Choose Smart Data Analyzer?
-    </h2>
-    """,
-    unsafe_allow_html=True,
-)
+    <div class="hero-content">
 
-w1, w2, w3, w4 = st.columns(4)
+        <h1>📊 Smart Data Analyzer</h1>
 
-with w1:
-    st.success("⚡ Fast Processing")
-
-with w2:
-    st.success("📊 Interactive Dashboard")
-
-with w3:
-    st.success("🤖 AI Ready")
-
-with w4:
-    st.success("📄 Export Reports")
-
-# ==========================================
-# FOOTER
-# ==========================================
-
-st.markdown("<br><br>", unsafe_allow_html=True)
-
-st.markdown("---")
-
-st.markdown(
-    """
-    <div style="text-align:center">
-
-    <h3 style="color:white;">
-        Smart Data Analyzer
-    </h3>
-
-    <p style="color:#94A3B8;">
-        Built with ❤️ using Python, Streamlit, Pandas,
-        NumPy, Matplotlib and Plotly
-    </p>
+        <p>
+            Transform raw data into meaningful insights,
+            interactive visualizations and actionable analysis.
+        </p>
 
     </div>
     """,
-    unsafe_allow_html=True,
+    unsafe_allow_html=True
+)
+
+
+# =========================================================
+# CHECK DATASET
+# =========================================================
+
+if "cleaned_df" not in st.session_state:
+
+    st.info(
+        "👋 Welcome! Upload a CSV or Excel dataset "
+        "to start analyzing your data."
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+
+        st.markdown(
+            """
+            ### 📂 Upload Data
+
+            Import CSV and Excel datasets
+            and preview your data instantly.
+            """
+        )
+
+    with col2:
+
+        st.markdown(
+            """
+            ### 🧹 Clean Data
+
+            Handle missing values,
+            duplicates and data types.
+            """
+        )
+
+    with col3:
+
+        st.markdown(
+            """
+            ### 💡 Generate Insights
+
+            Discover patterns, correlations
+            and useful data observations.
+            """
+        )
+
+    st.divider()
+
+    st.subheader(
+        "🚀 Ready to get started?"
+    )
+
+    if st.button(
+        "📂 Go to Upload",
+        use_container_width=True
+    ):
+
+        st.switch_page(
+            "pages/Upload.py"
+        )
+
+    st.stop()
+
+
+# =========================================================
+# DATASET
+# =========================================================
+
+df = st.session_state.cleaned_df
+
+
+# =========================================================
+# DATASET OVERVIEW
+# =========================================================
+
+st.subheader(
+    "📊 Dataset Overview"
+)
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+
+    st.metric(
+        "Total Rows",
+        f"{df.shape[0]:,}"
+    )
+
+with col2:
+
+    st.metric(
+        "Total Columns",
+        f"{df.shape[1]:,}"
+    )
+
+with col3:
+
+    st.metric(
+        "Missing Values",
+        f"{df.isnull().sum().sum():,}"
+    )
+
+with col4:
+
+    st.metric(
+        "Duplicate Rows",
+        f"{df.duplicated().sum():,}"
+    )
+
+
+st.divider()
+
+
+# =========================================================
+# DATASET PREVIEW
+# =========================================================
+
+st.subheader(
+    "📄 Dataset Preview"
+)
+
+st.dataframe(
+    df.head(10),
+    use_container_width=True,
+    hide_index=True
+)
+
+
+st.divider()
+
+
+# =========================================================
+# QUICK ACTIONS
+# =========================================================
+
+st.subheader(
+    "⚡ Quick Actions"
+)
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+
+    if st.button(
+        "🧹 Clean Dataset",
+        use_container_width=True
+    ):
+
+        st.switch_page(
+            "pages/Cleaning.py"
+        )
+
+
+with col2:
+
+    if st.button(
+        "📊 Statistical Analysis",
+        use_container_width=True
+    ):
+
+        st.switch_page(
+            "pages/Statistics.py"
+        )
+
+
+with col3:
+
+    if st.button(
+        "📈 Create Visualization",
+        use_container_width=True
+    ):
+
+        st.switch_page(
+            "pages/Visualization.py"
+        )
+
+
+with col4:
+
+    if st.button(
+        "📄 Export Results",
+        use_container_width=True
+    ):
+
+        st.switch_page(
+            "pages/Export.py"
+        )
+
+
+st.divider()
+
+
+# =========================================================
+# AUTOMATED INSIGHTS
+# =========================================================
+
+st.subheader(
+    "💡 Key Insights"
+)
+
+insights = generate_all_insights(
+    df
+)
+
+if insights:
+
+    # Show first 5 insights on dashboard
+
+    for insight in insights[:5]:
+
+        st.info(
+            insight
+        )
+
+    if len(insights) > 5:
+
+        st.caption(
+            f"{len(insights) - 5} more insights "
+            "are available on the Insights page."
+        )
+
+else:
+
+    st.info(
+        "No insights available for this dataset."
+    )
+
+
+st.divider()
+
+
+# =========================================================
+# FOOTER
+# =========================================================
+
+st.markdown(
+    """
+    <div style="text-align:center; padding:20px;">
+
+        <p>
+            📊 <b>Smart Data Analyzer</b>
+        </p>
+
+        <p style="font-size:13px;">
+            Analyze • Visualize • Understand
+        </p>
+
+    </div>
+    """,
+    unsafe_allow_html=True
 )
