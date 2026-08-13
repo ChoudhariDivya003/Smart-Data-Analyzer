@@ -36,9 +36,9 @@ except FileNotFoundError:
 
 def home_page():
 
-    # -----------------------------------------------------
+    # =====================================================
     # LOAD IMAGES
-    # -----------------------------------------------------
+    # =====================================================
 
     try:
         logo = Image.open("assets/logo.png")
@@ -47,9 +47,9 @@ def home_page():
         logo = None
         banner = None
 
-    # -----------------------------------------------------
+    # =====================================================
     # SIDEBAR BRANDING
-    # -----------------------------------------------------
+    # =====================================================
 
     with st.sidebar:
 
@@ -67,12 +67,11 @@ def home_page():
             "AI Powered Analytics Platform"
         )
 
-    # -----------------------------------------------------
+    # =====================================================
     # HERO SECTION
-    # -----------------------------------------------------
+    # =====================================================
 
     if banner:
-
         st.image(
             banner,
             use_container_width=True
@@ -89,9 +88,9 @@ def home_page():
 
     st.divider()
 
-    # -----------------------------------------------------
+    # =====================================================
     # CHECK DATASET
-    # -----------------------------------------------------
+    # =====================================================
 
     if "cleaned_df" not in st.session_state:
 
@@ -100,9 +99,9 @@ def home_page():
             "to start analyzing your data."
         )
 
-        # -------------------------------------------------
+        # =================================================
         # PROJECT WORKFLOW
-        # -------------------------------------------------
+        # =================================================
 
         st.subheader(
             "🚀 How It Works"
@@ -153,7 +152,6 @@ def home_page():
             "📂 Go to Upload",
             use_container_width=True
         ):
-
             st.switch_page(
                 "pages/Upload.py"
             )
@@ -223,7 +221,7 @@ def home_page():
     st.divider()
 
     # =====================================================
-    # WORKFLOW
+    # ANALYSIS WORKFLOW
     # =====================================================
 
     st.subheader(
@@ -235,8 +233,7 @@ def home_page():
         Follow these steps to get the best results from
         your dataset:
 
-        **1️⃣ Upload → 2️⃣ Clean → 3️⃣ Statistics → "
-        "4️⃣ Visualization → 5️⃣ Insights → 6️⃣ Export**
+        **1️⃣ Upload → 2️⃣ Clean → 3️⃣ Statistics → 4️⃣ Visualization → 5️⃣ Insights → 6️⃣ Export**
         """
     )
 
@@ -249,6 +246,10 @@ def home_page():
     st.subheader(
         "⚡ Quick Actions"
     )
+
+    # -----------------------------------------------------
+    # ROW 1
+    # -----------------------------------------------------
 
     col1, col2, col3 = st.columns(3)
 
@@ -284,6 +285,10 @@ def home_page():
             st.switch_page(
                 "pages/Statistics.py"
             )
+
+    # -----------------------------------------------------
+    # ROW 2
+    # -----------------------------------------------------
 
     col1, col2, col3 = st.columns(3)
 
@@ -357,7 +362,7 @@ def home_page():
                 "No insights available for this dataset."
             )
 
-    except Exception as e:
+    except Exception:
 
         st.warning(
             "Unable to generate automated insights "
@@ -371,21 +376,21 @@ def home_page():
     # =====================================================
 
     st.markdown(
-    """
-    <div style="text-align:center; padding:20px;">
+        """
+        <div style="text-align:center; padding:20px;">
 
-        <p>
-            📊 <b>Smart Data Analyzer</b>
-        </p>
+            <p>
+                📊 <b>Smart Data Analyzer</b>
+            </p>
 
-        <p style="font-size:13px;">
-            Analyze • Visualize • Understand
-        </p>
+            <p style="font-size:13px;">
+                Analyze • Visualize • Understand
+            </p>
 
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # =========================================================
@@ -414,6 +419,12 @@ cleaning = st.Page(
 statistics = st.Page(
     "pages/Statistics.py",
     title="Statistics",
+    icon="📊"
+)
+
+dashboard = st.Page(
+    "pages/Dashboard.py",
+    title="Dashboard",
     icon="📊"
 )
 
@@ -446,6 +457,7 @@ pg = st.navigation(
         upload,
         cleaning,
         statistics,
+        dashboard,
         visualization,
         insights,
         export
