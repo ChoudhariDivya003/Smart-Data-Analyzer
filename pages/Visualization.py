@@ -8,34 +8,61 @@ from utils.charts import (
 
 
 # =========================================================
-# Page Configuration
+# PAGE CONFIGURATION
 # =========================================================
 
 st.set_page_config(
     page_title="Visualization | Smart Data Analyzer",
     page_icon="📈",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
 
 # =========================================================
-# Dataset Check
+# LOAD CSS
+# =========================================================
+
+try:
+    with open("styles/style.css", encoding="utf-8") as css:
+        st.markdown(
+            f"<style>{css.read()}</style>",
+            unsafe_allow_html=True
+        )
+except FileNotFoundError:
+    pass
+
+
+# =========================================================
+# DATASET CHECK
 # =========================================================
 
 if "cleaned_df" not in st.session_state:
+
+    st.title("📈 Data Visualization")
 
     st.warning(
         "⚠️ Please upload a dataset before creating visualizations."
     )
 
+    if st.button(
+        "📂 Go to Upload",
+        use_container_width=True
+    ):
+        st.switch_page("pages/Upload.py")
+
     st.stop()
 
 
-df = st.session_state.cleaned_df
+# =========================================================
+# GET DATASET
+# =========================================================
+
+df = st.session_state.cleaned_df.copy()
 
 
 # =========================================================
-# Header
+# HEADER
 # =========================================================
 
 st.title("📈 Data Visualization")
@@ -47,25 +74,25 @@ st.markdown(
     """
 )
 
+st.divider()
+
 
 # =========================================================
-# Column Information
+# COLUMN INFORMATION
 # =========================================================
 
 numeric_columns = get_numeric_columns(df)
-
 categorical_columns = get_categorical_columns(df)
-
 all_columns = list(df.columns)
 
 
 # =========================================================
-# Dataset Overview
+# DATASET OVERVIEW
 # =========================================================
 
 st.subheader("📊 Dataset Overview")
 
-col1, col2, col3 = st.columns(3)
+col1, col2, col3, col4 = st.columns(4)
 
 with col1:
 
@@ -78,7 +105,7 @@ with col2:
 
     st.metric(
         "Columns",
-        df.shape[1]
+        f"{df.shape[1]:,}"
     )
 
 with col3:
@@ -88,12 +115,19 @@ with col3:
         len(numeric_columns)
     )
 
+with col4:
+
+    st.metric(
+        "Categorical Columns",
+        len(categorical_columns)
+    )
+
 
 st.divider()
 
 
 # =========================================================
-# Chart Selection
+# CHART SELECTION
 # =========================================================
 
 st.subheader("🎨 Create Visualization")
@@ -123,33 +157,39 @@ y_column = None
 
 if chart_type == "Bar Chart":
 
-    col1, col2 = st.columns(2)
+    if not all_columns:
 
-    with col1:
+        st.warning("No columns are available.")
 
-        x_column = st.selectbox(
-            "X-Axis",
-            categorical_columns
-            if categorical_columns
-            else all_columns,
-            key="bar_x"
-        )
+    else:
 
-    with col2:
+        col1, col2 = st.columns(2)
 
-        if numeric_columns:
+        with col1:
 
-            y_column = st.selectbox(
-                "Y-Axis",
-                numeric_columns,
-                key="bar_y"
+            x_column = st.selectbox(
+                "X-Axis",
+                categorical_columns
+                if categorical_columns
+                else all_columns,
+                key="bar_x"
             )
 
-        else:
+        with col2:
 
-            st.warning(
-                "Bar chart requires a numerical column."
-            )
+            if numeric_columns:
+
+                y_column = st.selectbox(
+                    "Y-Axis",
+                    numeric_columns,
+                    key="bar_y"
+                )
+
+            else:
+
+                st.warning(
+                    "⚠️ Bar Chart requires at least one numerical column."
+                )
 
 
 # =========================================================
@@ -158,36 +198,42 @@ if chart_type == "Bar Chart":
 
 elif chart_type == "Line Chart":
 
-    st.info(
-        "💡 For a meaningful trend, select a Date/Time or "
-        "ordered numerical column for X-axis."
-    )
+    if not all_columns:
 
-    col1, col2 = st.columns(2)
+        st.warning("No columns are available.")
 
-    with col1:
+    else:
 
-        x_column = st.selectbox(
-            "X-Axis",
-            all_columns,
-            key="line_x"
+        st.info(
+            "💡 For a meaningful trend, select a Date/Time "
+            "or ordered numerical column for the X-axis."
         )
 
-    with col2:
+        col1, col2 = st.columns(2)
 
-        if numeric_columns:
+        with col1:
 
-            y_column = st.selectbox(
-                "Y-Axis",
-                numeric_columns,
-                key="line_y"
+            x_column = st.selectbox(
+                "X-Axis",
+                all_columns,
+                key="line_x"
             )
 
-        else:
+        with col2:
 
-            st.warning(
-                "Line chart requires a numerical Y-axis."
-            )
+            if numeric_columns:
+
+                y_column = st.selectbox(
+                    "Y-Axis",
+                    numeric_columns,
+                    key="line_y"
+                )
+
+            else:
+
+                st.warning(
+                    "⚠️ Line Chart requires a numerical Y-axis."
+                )
 
 
 # =========================================================
@@ -196,13 +242,24 @@ elif chart_type == "Line Chart":
 
 elif chart_type == "Pie Chart":
 
-    x_column = st.selectbox(
-        "Select Category Column",
-        categorical_columns
-        if categorical_columns
-        else all_columns,
-        key="pie_column"
-    )
+    if all_columns:
+
+        x_column = st.selectbox(
+            "Select Category Column",
+            categorical_columns
+            if categorical_columns
+            else all_columns,
+            key="pie_column"
+        )
+
+        st.info(
+            "💡 Pie charts work best with categorical columns "
+            "containing a limited number of categories."
+        )
+
+    else:
+
+        st.warning("No columns are available.")
 
 
 # =========================================================
@@ -219,10 +276,14 @@ elif chart_type == "Histogram":
             key="hist_column"
         )
 
+        st.info(
+            "💡 Histogram shows the distribution of numerical values."
+        )
+
     else:
 
         st.warning(
-            "Histogram requires a numerical column."
+            "⚠️ Histogram requires at least one numerical column."
         )
 
 
@@ -251,8 +312,9 @@ elif chart_type == "Scatter Plot":
         with col2:
 
             y_options = [
-                col for col in numeric_columns
-                if col != x_column
+                column
+                for column in numeric_columns
+                if column != x_column
             ]
 
             if y_options:
@@ -267,7 +329,7 @@ elif chart_type == "Scatter Plot":
 
         st.warning(
             "⚠️ Your dataset needs at least two numerical "
-            "columns for a scatter plot."
+            "columns for a Scatter Plot."
         )
 
 
@@ -277,21 +339,30 @@ elif chart_type == "Scatter Plot":
 
 elif chart_type == "Box Plot":
 
-    col1, col2 = st.columns(2)
+    if numeric_columns:
 
-    with col1:
+        col1, col2 = st.columns(2)
 
-        x_column = st.selectbox(
-            "Category Column",
-            categorical_columns
-            if categorical_columns
-            else all_columns,
-            key="box_x"
-        )
+        with col1:
 
-    with col2:
+            if categorical_columns:
 
-        if numeric_columns:
+                x_column = st.selectbox(
+                    "Category Column",
+                    categorical_columns,
+                    key="box_x"
+                )
+
+            else:
+
+                st.info(
+                    "No categorical column found. "
+                    "The chart will use the numerical column directly."
+                )
+
+                x_column = None
+
+        with col2:
 
             y_column = st.selectbox(
                 "Numerical Column",
@@ -299,11 +370,11 @@ elif chart_type == "Box Plot":
                 key="box_y"
             )
 
-        else:
+    else:
 
-            st.warning(
-                "Box plot requires a numerical column."
-            )
+        st.warning(
+            "⚠️ Box Plot requires at least one numerical column."
+        )
 
 
 # =========================================================
@@ -312,13 +383,23 @@ elif chart_type == "Box Plot":
 
 elif chart_type == "Count Plot":
 
-    x_column = st.selectbox(
-        "Select Category Column",
-        categorical_columns
-        if categorical_columns
-        else all_columns,
-        key="count_column"
-    )
+    if all_columns:
+
+        x_column = st.selectbox(
+            "Select Category Column",
+            categorical_columns
+            if categorical_columns
+            else all_columns,
+            key="count_column"
+        )
+
+        st.info(
+            "💡 Count Plot displays how frequently each category occurs."
+        )
+
+    else:
+
+        st.warning("No columns are available.")
 
 
 # =========================================================
@@ -336,7 +417,8 @@ elif chart_type == "Heatmap":
     else:
 
         st.success(
-            f"Using {len(numeric_columns)} numerical columns."
+            f"✅ Using {len(numeric_columns)} numerical columns "
+            "for correlation analysis."
         )
 
 
@@ -344,31 +426,42 @@ st.divider()
 
 
 # =========================================================
-# Generate Button
+# GENERATE BUTTON
 # =========================================================
 
 if st.button(
     "🚀 Generate Visualization",
-    use_container_width=True
+    use_container_width=True,
+    type="primary"
 ):
 
     try:
 
-        # ---------------------------------------------
-        # Validation
-        # ---------------------------------------------
+        # -------------------------------------------------
+        # VALIDATION
+        # -------------------------------------------------
 
         if chart_type in [
             "Bar Chart",
             "Line Chart",
-            "Scatter Plot",
-            "Box Plot"
+            "Scatter Plot"
         ]:
 
             if x_column is None or y_column is None:
 
                 st.error(
-                    "Please select both X-axis and Y-axis."
+                    "⚠️ Please select both X-axis and Y-axis."
+                )
+
+                st.stop()
+
+
+        elif chart_type == "Box Plot":
+
+            if y_column is None:
+
+                st.error(
+                    "⚠️ Please select a numerical column."
                 )
 
                 st.stop()
@@ -383,7 +476,7 @@ if st.button(
             if x_column is None:
 
                 st.error(
-                    "Please select a column."
+                    "⚠️ Please select a column."
                 )
 
                 st.stop()
@@ -394,29 +487,37 @@ if st.button(
             if len(numeric_columns) < 2:
 
                 st.error(
-                    "Heatmap requires at least two numerical columns."
+                    "⚠️ Heatmap requires at least two numerical columns."
                 )
 
                 st.stop()
 
 
-        # ---------------------------------------------
-        # Generate Chart
-        # ---------------------------------------------
+        # -------------------------------------------------
+        # GENERATE CHART
+        # -------------------------------------------------
 
-        fig = generate_chart(
-            df=df,
-            chart_type=chart_type,
-            x_column=x_column,
-            y_column=y_column
-        )
+        with st.spinner(
+            "Generating visualization..."
+        ):
+
+            fig = generate_chart(
+                df=df,
+                chart_type=chart_type,
+                x_column=x_column,
+                y_column=y_column
+            )
 
 
-        # ---------------------------------------------
-        # Display
-        # ---------------------------------------------
+        # -------------------------------------------------
+        # DISPLAY CHART
+        # -------------------------------------------------
 
         if fig is not None:
+
+            st.success(
+                f"✅ {chart_type} generated successfully."
+            )
 
             st.subheader(
                 f"📊 {chart_type}"
@@ -430,7 +531,8 @@ if st.button(
         else:
 
             st.error(
-                "Unable to generate the selected chart."
+                "❌ Unable to generate the selected chart. "
+                "Please check the selected columns."
             )
 
 
@@ -442,7 +544,7 @@ if st.button(
 
 
 # =========================================================
-# Dataset Preview
+# DATASET PREVIEW
 # =========================================================
 
 st.divider()
@@ -453,4 +555,92 @@ st.dataframe(
     df.head(20),
     use_container_width=True,
     hide_index=True
+)
+
+
+st.divider()
+
+
+# =========================================================
+# QUICK NAVIGATION
+# =========================================================
+
+st.subheader("⚡ Quick Navigation")
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+
+    if st.button(
+        "🧹 Cleaning",
+        use_container_width=True
+    ):
+
+        st.switch_page(
+            "pages/Cleaning.py"
+        )
+
+
+with col2:
+
+    if st.button(
+        "📊 Dashboard",
+        use_container_width=True
+    ):
+
+        st.switch_page(
+            "pages/Dashboard.py"
+        )
+
+
+with col3:
+
+    if st.button(
+        "💡 Insights",
+        use_container_width=True
+    ):
+
+        st.switch_page(
+            "pages/Insights.py"
+        )
+
+
+with col4:
+
+    if st.button(
+        "📄 Export",
+        use_container_width=True
+    ):
+
+        st.switch_page(
+            "pages/Export.py"
+        )
+
+
+st.divider()
+
+
+# =========================================================
+# FOOTER
+# =========================================================
+
+st.markdown(
+    """
+    <div style="
+        text-align:center;
+        padding:20px;
+        opacity:0.7;
+    ">
+
+        📊 <b>Smart Data Analyzer</b>
+
+        <br>
+
+        <span style="font-size:13px;">
+            Analyze • Visualize • Understand
+        </span>
+
+    </div>
+    """,
+    unsafe_allow_html=True
 )
