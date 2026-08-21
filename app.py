@@ -1,7 +1,17 @@
 import streamlit as st
-from PIL import Image
+
+from components.brand import (
+    sidebar_brand,
+    hero,
+    hero_compact,
+    steps,
+    features,
+)
+from components.headers import footer
+from components.metric_cards import metric_card
 
 from utils.insights import generate_all_insights
+from utils.theme import apply_theme
 
 
 # =========================================================
@@ -10,10 +20,12 @@ from utils.insights import generate_all_insights
 
 st.set_page_config(
     page_title="Smart Data Analyzer",
-    page_icon="📊",
+    page_icon="assets/favicon.png",
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+apply_theme()
 
 
 # =========================================================
@@ -36,181 +48,110 @@ except FileNotFoundError:
 
 def home_page():
 
-    # =====================================================
-    # LOAD IMAGES
-    # =====================================================
-
-    try:
-        logo = Image.open("assets/logo.png")
-        banner = Image.open("assets/banner.png")
-    except FileNotFoundError:
-        logo = None
-        banner = None
-
-    # =====================================================
-    # SIDEBAR BRANDING
-    # =====================================================
-
-    with st.sidebar:
-
-        if logo:
-            st.image(
-                logo,
-                width=180
-            )
-
-        st.markdown(
-            "## Smart Data Analyzer"
-        )
-
-        st.caption(
-            "AI Powered Analytics Platform"
-        )
-
-    # =====================================================
-    # HERO SECTION
-    # =====================================================
-
-    if banner:
-        st.image(
-            banner,
-            use_container_width=True
-        )
-
-    st.title(
-        "📊 Smart Data Analyzer"
-    )
-
-    st.markdown(
-        "Transform raw data into meaningful insights, "
-        "interactive visualizations and actionable analysis."
-    )
-
-    st.divider()
-
-    # =====================================================
-    # CHECK DATASET
-    # =====================================================
+    # -----------------------------------------------------
+    # EMPTY STATE
+    # -----------------------------------------------------
 
     if "cleaned_df" not in st.session_state:
 
-        st.info(
-            "👋 Welcome! Upload a CSV or Excel dataset "
-            "to start analyzing your data."
+        hero(
+            "Turn a spreadsheet into answers. Upload a CSV or "
+            "Excel file and get a full profile, cleaning tools, "
+            "charts and an exportable report.",
+            chips=[
+                "CSV &amp; Excel",
+                "8 chart types",
+                "PDF &amp; Excel export",
+                "No setup",
+            ],
         )
 
-        # =================================================
-        # PROJECT WORKFLOW
-        # =================================================
+        left, middle, right = st.columns([1, 1.4, 1])
 
-        st.subheader(
-            "🚀 How It Works"
-        )
+        with middle:
 
-        col1, col2, col3 = st.columns(3)
+            if st.button(
+                "Upload a dataset",
+                type="primary",
+                use_container_width=True
+            ):
+                st.switch_page("pages/Upload.py")
 
-        with col1:
+        st.subheader("How it works")
 
-            st.markdown(
-                """
-                ### 📂 Upload Data
+        steps([
+            ("Upload",
+             "Drop in a CSV or Excel file. Column types are "
+             "detected on arrival."),
+            ("Clean",
+             "Handle missing values, duplicates and type "
+             "mismatches in a few clicks."),
+            ("Analyze",
+             "Read distributions, correlations and summary "
+             "statistics across every column."),
+            ("Export",
+             "Take the cleaned data, the charts and a written "
+             "report away with you."),
+        ])
 
-                Import CSV and Excel datasets
-                and preview your data instantly.
-                """
-            )
+        st.subheader("What you can do")
 
-        with col2:
+        features([
+            ("azure", "Dataset profile",
+             "Row and column counts, dtypes, memory footprint "
+             "and a live preview the moment a file lands."),
+            ("sky", "Summary statistics",
+             "Mean, median, spread, skew and kurtosis for every "
+             "numeric column, plus value counts for categories."),
+            ("teal", "Cleaning tools",
+             "Fill or drop missing values, remove duplicates "
+             "and convert column types without writing code."),
+            ("gold", "Visual analysis",
+             "Bar, line, scatter, box, pie, histogram and "
+             "correlation heatmaps, themed to match."),
+            ("violet", "Automatic insights",
+             "Plain-language findings about distributions, "
+             "outliers, correlations and data quality."),
+            ("coral", "Export anywhere",
+             "Cleaned CSV or Excel, a statistics workbook, and "
+             "a formatted PDF analysis report."),
+        ])
 
-            st.markdown(
-                """
-                ### 🧹 Clean Data
-
-                Handle missing values,
-                duplicates and data types.
-                """
-            )
-
-        with col3:
-
-            st.markdown(
-                """
-                ### 📊 Analyze Data
-
-                Explore statistics,
-                visualizations and insights.
-                """
-            )
-
-        st.divider()
-
-        st.subheader(
-            "🚀 Ready to get started?"
-        )
-
-        if st.button(
-            "📂 Go to Upload",
-            use_container_width=True
-        ):
-            st.switch_page(
-                "pages/Upload.py"
-            )
+        footer()
 
         st.stop()
 
-    # =====================================================
-    # DATASET
-    # =====================================================
+    # -----------------------------------------------------
+    # LOADED STATE
+    # -----------------------------------------------------
 
     df = st.session_state.cleaned_df
 
-    # =====================================================
-    # DATASET OVERVIEW
-    # =====================================================
+    missing = int(df.isnull().sum().sum())
 
-    st.subheader(
-        "📊 Dataset Overview"
-    )
+    hero_compact(df.shape[0], df.shape[1], missing)
+
+    # --- Overview ----------------------------------------
+
+    st.subheader("Dataset overview")
 
     col1, col2, col3, col4 = st.columns(4)
 
     with col1:
-
-        st.metric(
-            "Total Rows",
-            f"{df.shape[0]:,}"
-        )
+        metric_card("Rows", f"{df.shape[0]:,}")
 
     with col2:
-
-        st.metric(
-            "Total Columns",
-            f"{df.shape[1]:,}"
-        )
+        metric_card("Columns", f"{df.shape[1]:,}")
 
     with col3:
-
-        st.metric(
-            "Missing Values",
-            f"{df.isnull().sum().sum():,}"
-        )
+        metric_card("Missing", f"{missing:,}")
 
     with col4:
+        metric_card("Duplicates", f"{int(df.duplicated().sum()):,}")
 
-        st.metric(
-            "Duplicate Rows",
-            f"{df.duplicated().sum():,}"
-        )
+    # --- Preview -----------------------------------------
 
-    st.divider()
-
-    # =====================================================
-    # DATASET PREVIEW
-    # =====================================================
-
-    st.subheader(
-        "📄 Dataset Preview"
-    )
+    st.subheader("Preview")
 
     st.dataframe(
         df.head(10),
@@ -218,233 +159,72 @@ def home_page():
         hide_index=True
     )
 
-    st.divider()
+    # --- Quick actions -----------------------------------
 
-    # =====================================================
-    # ANALYSIS WORKFLOW
-    # =====================================================
+    st.subheader("Where to next")
 
-    st.subheader(
-        "🧭 Analysis Workflow"
-    )
+    destinations = [
+        ("Upload or replace dataset", "pages/Upload.py"),
+        ("Clean dataset", "pages/Cleaning.py"),
+        ("Statistical analysis", "pages/Statistics.py"),
+        ("Build visualizations", "pages/Visualization.py"),
+        ("Read insights", "pages/Insights.py"),
+        ("Export results", "pages/Export.py"),
+    ]
 
-    st.markdown(
-        """
-        Follow these steps to get the best results from
-        your dataset:
+    for row_start in range(0, len(destinations), 3):
 
-        **1️⃣ Upload → 2️⃣ Clean → 3️⃣ Statistics → 4️⃣ Visualization → 5️⃣ Insights → 6️⃣ Export**
-        """
-    )
+        columns = st.columns(3)
 
-    st.divider()
-
-    # =====================================================
-    # QUICK ACTIONS
-    # =====================================================
-
-    st.subheader(
-        "⚡ Quick Actions"
-    )
-
-    # -----------------------------------------------------
-    # ROW 1
-    # -----------------------------------------------------
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-
-        if st.button(
-            "📂 Upload / Change Dataset",
-            use_container_width=True
+        for column, (label, target) in zip(
+            columns, destinations[row_start:row_start + 3]
         ):
 
-            st.switch_page(
-                "pages/Upload.py"
-            )
+            with column:
 
-    with col2:
+                if st.button(label, use_container_width=True):
+                    st.switch_page(target)
 
-        if st.button(
-            "🧹 Clean Dataset",
-            use_container_width=True
-        ):
+    # --- Insights ----------------------------------------
 
-            st.switch_page(
-                "pages/Cleaning.py"
-            )
-
-    with col3:
-
-        if st.button(
-            "📊 Statistical Analysis",
-            use_container_width=True
-        ):
-
-            st.switch_page(
-                "pages/Statistics.py"
-            )
-
-    # -----------------------------------------------------
-    # ROW 2
-    # -----------------------------------------------------
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-
-        if st.button(
-            "📈 Create Visualization",
-            use_container_width=True
-        ):
-
-            st.switch_page(
-                "pages/Visualization.py"
-            )
-
-    with col2:
-
-        if st.button(
-            "💡 View Insights",
-            use_container_width=True
-        ):
-
-            st.switch_page(
-                "pages/Insights.py"
-            )
-
-    with col3:
-
-        if st.button(
-            "📄 Export Results",
-            use_container_width=True
-        ):
-
-            st.switch_page(
-                "pages/Export.py"
-            )
-
-    st.divider()
-
-    # =====================================================
-    # AUTOMATED INSIGHTS
-    # =====================================================
-
-    st.subheader(
-        "💡 Key Insights"
-    )
+    st.subheader("Key insights")
 
     try:
 
-        insights = generate_all_insights(
-            df
-        )
+        insights = generate_all_insights(df)
 
         if insights:
 
             for insight in insights[:5]:
-
-                st.info(
-                    insight
-                )
+                st.info(insight)
 
             if len(insights) > 5:
 
                 st.caption(
-                    f"{len(insights) - 5} more insights "
-                    "are available on the Insights page."
+                    f"{len(insights) - 5} more on the Insights page"
                 )
 
         else:
-
-            st.info(
-                "No insights available for this dataset."
-            )
+            st.info("No insights available for this dataset.")
 
     except Exception:
 
         st.warning(
-            "Unable to generate automated insights "
-            "for this dataset."
+            "Insights could not be generated for this dataset."
         )
 
-    st.divider()
-
-    # =====================================================
-    # FOOTER
-    # =====================================================
-
-    st.markdown(
-        """
-        <div style="text-align:center; padding:20px;">
-
-            <p>
-                📊 <b>Smart Data Analyzer</b>
-            </p>
-
-            <p style="font-size:13px;">
-                Analyze • Visualize • Understand
-            </p>
-
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    footer()
 
 
 # =========================================================
-# STREAMLIT NAVIGATION
+# SIDEBAR BRANDING
 # =========================================================
+#
+# At module level, so the lockup renders on every page.
+# It used to sit inside home_page(), which meant the sidebar
+# was unbranded everywhere except Home.
 
-home = st.Page(
-    home_page,
-    title="Home",
-    icon="🏠",
-    default=True
-)
-
-upload = st.Page(
-    "pages/Upload.py",
-    title="Upload",
-    icon="📂"
-)
-
-cleaning = st.Page(
-    "pages/Cleaning.py",
-    title="Cleaning",
-    icon="🧹"
-)
-
-statistics = st.Page(
-    "pages/Statistics.py",
-    title="Statistics",
-    icon="📊"
-)
-
-dashboard = st.Page(
-    "pages/Dashboard.py",
-    title="Dashboard",
-    icon="📊"
-)
-
-visualization = st.Page(
-    "pages/Visualization.py",
-    title="Visualization",
-    icon="📈"
-)
-
-insights = st.Page(
-    "pages/Insights.py",
-    title="Insights",
-    icon="💡"
-)
-
-export = st.Page(
-    "pages/Export.py",
-    title="Export",
-    icon="📄"
-)
+sidebar_brand()
 
 
 # =========================================================
@@ -453,21 +233,24 @@ export = st.Page(
 
 pg = st.navigation(
     [
-        home,
-        upload,
-        cleaning,
-        statistics,
-        dashboard,
-        visualization,
-        insights,
-        export
+        st.Page(home_page, title="Home", icon=":material/home:",
+                default=True),
+        st.Page("pages/Upload.py", title="Upload",
+                icon=":material/upload_file:"),
+        st.Page("pages/Cleaning.py", title="Cleaning",
+                icon=":material/cleaning_services:"),
+        st.Page("pages/Statistics.py", title="Statistics",
+                icon=":material/functions:"),
+        st.Page("pages/Dashboard.py", title="Dashboard",
+                icon=":material/dashboard:"),
+        st.Page("pages/Visualization.py", title="Visualization",
+                icon=":material/insights:"),
+        st.Page("pages/Insights.py", title="Insights",
+                icon=":material/lightbulb:"),
+        st.Page("pages/Export.py", title="Export",
+                icon=":material/download:"),
     ],
     position="sidebar"
 )
-
-
-# =========================================================
-# RUN SELECTED PAGE
-# =========================================================
 
 pg.run()

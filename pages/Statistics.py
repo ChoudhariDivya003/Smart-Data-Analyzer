@@ -1,4 +1,6 @@
 import streamlit as st
+from utils.theme import HEATMAP
+from components.headers import footer
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -321,7 +323,7 @@ try:
                 z=correlation_df.values,
                 x=correlation_df.columns,
                 y=correlation_df.index,
-                colorscale="RdBu",
+                colorscale=HEATMAP,
                 zmin=-1,
                 zmax=1,
                 text=correlation_df.round(2).values,
@@ -535,23 +537,4 @@ st.divider()
 # FOOTER
 # =========================================================
 
-st.markdown(
-    """
-    <div style="
-        text-align:center;
-        padding:20px;
-        opacity:0.7;
-    ">
-
-        📊 <b>Smart Data Analyzer</b>
-
-        <br>
-
-        <span style="font-size:13px;">
-            Analyze • Visualize • Understand
-        </span>
-
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+footer("Analyze · Visualize · Understand")

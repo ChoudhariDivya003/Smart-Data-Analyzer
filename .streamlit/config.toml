@@ -1,0 +1,26 @@
+[theme]
+
+base = "dark"
+
+# Canvas — deep navy, sampled from the reference dashboard.
+backgroundColor = "#040A15"
+
+# Cards, inputs, table headers.
+secondaryBackgroundColor = "#091A37"
+
+# Primary accent — the reference's signature blue.
+primaryColor = "#2878BD"
+
+textColor = "#E6E6E6"
+
+font = "sans-serif"
+
+
+[server]
+
+runOnSave = true
+
+
+[browser]
+
+gatherUsageStats = false

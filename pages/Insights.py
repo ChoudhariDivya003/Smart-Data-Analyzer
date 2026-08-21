@@ -1,4 +1,5 @@
 import streamlit as st
+from components.headers import footer
 import pandas as pd
 import numpy as np
 
@@ -701,21 +702,4 @@ st.divider()
 # FOOTER
 # =========================================================
 
-st.markdown(
-    """
-    <div style="
-        text-align:center;
-        padding:20px;
-        opacity:0.7;
-    ">
-
-        💡 <b>Smart Data Analyzer</b>
-
-        <br>
-
-        Analyze • Visualize • Understand • Discover
-
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+footer("Analyze · Visualize · Understand · Discover")

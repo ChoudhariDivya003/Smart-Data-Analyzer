@@ -1,258 +1,1242 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
-/* -----------------------
-GLOBAL
-------------------------*/
-
-html,
-body,
-[data-testid="stAppViewContainer"]{
-    font-family: 'Poppins', sans-serif;
-    background:#111827;
-}
-
-/* Main app */
-
-.stApp{
-    background:#111827;
-}
-
-/* Content area */
-
-.main .block-container{
-
-    max-width:1300px;
-
-    padding-top:2rem;
-
-    padding-left:3rem;
-
-    padding-right:3rem;
-
-    color:white;
-}
-
-/* Headings */
-
-h1,h2,h3,h4,h5,h6{
-
-    color:white !important;
-
-    font-weight:700;
-}
-
-/* Paragraph */
-
-p,
-li,
-span,
-label,
-div{
-
-    color:#E5E7EB;
-}
-
-/* Sidebar */
-
-[data-testid="stSidebar"]{
-
-    background:#0F172A;
-}
-
-[data-testid="stSidebar"] *{
-
-    color:white;
-}
-
-/* Buttons */
-
-.stButton>button{
-
-    width:100%;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:linear-gradient(90deg,#2563EB,#06B6D4);
-
-    color:white;
-
-    font-size:16px;
-
-    font-weight:600;
-
-    padding:12px;
-
-    transition:.3s;
-}
-
-.stButton>button:hover{
-
-    transform:translateY(-3px);
-
-    box-shadow:0 10px 25px rgba(37,99,235,.45);
-}
-
-/* Images */
-
-img{
-
-    border-radius:20px;
-}
-
-/* Hide Streamlit */
-
-/* header{
-
-    visibility:hidden;
-} */
-
-footer{
-
-    visibility:hidden;
-}
-
 /* =========================================================
-   Dashboard Hero
-========================================================= */
+   SMART DATA ANALYZER — "MERIDIAN" THEME
+   ---------------------------------------------------------
+   Deep-navy canvas with layered blue panels and a full
+   accent range. Palette sampled directly from the reference
+   retail dashboard.
 
-.hero-content {
-    text-align: center;
-    padding: 20px 10px 10px 10px;
-}
-
-.hero-content h1 {
-    font-size: 38px;
-    font-weight: 700;
-    margin-bottom: 5px;
-}
-
-.hero-content p {
-    font-size: 17px;
-    color: #64748B;
-}
-
-
-/* =========================================================
-   Metric Cards
-========================================================= */
-
-div[data-testid="stMetric"] {
-    background: white;
-    padding: 18px;
-    border-radius: 14px;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
-}
-
-
-/* =========================================================
-   Section Spacing
-========================================================= */
-
-h2,
-h3 {
-    font-weight: 600;
-}
-
-
-/* =========================================================
-   Dataframe
-========================================================= */
-
-div[data-testid="stDataFrame"] {
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-
-/* =========================================================
-   Quick Action Buttons
-========================================================= */
-
-div.stButton > button {
-    min-height: 48px;
-}
-
-
-/* =========================================================
-   Info Boxes
-========================================================= */
-
-div[data-testid="stAlert"] {
-    border-radius: 12px;
-}
-
-/* =========================================================
-   DASHBOARD METRIC CARDS
+   Every colour derives from the :root block below.
+   An alternate "Faint" preset sits directly beneath it.
    ========================================================= */
 
-[data-testid="stMetric"] {
-    background: #1e293b !important;
-    border: 1px solid #334155 !important;
-    border-radius: 14px !important;
-    padding: 20px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
-}
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap');
 
-/* Metric label */
-[data-testid="stMetricLabel"] {
-    color: #cbd5e1 !important;
-    font-weight: 600 !important;
-    font-size: 15px !important;
-}
-
-/* Metric value */
-[data-testid="stMetricValue"] {
-    color: #ffffff !important;
-    font-weight: 700 !important;
-    font-size: 32px !important;
-}
-
-/* Metric delta, if used */
-[data-testid="stMetricDelta"] {
-    color: #94a3b8 !important;
-}
 
 /* =========================================================
-   DASHBOARD PROGRESS BARS
+   1. TOKENS — MERIDIAN (active)
    ========================================================= */
 
-[data-testid="stProgress"] {
-    margin-top: 8px;
+:root {
+
+    /* --- Surfaces, deepest to lightest ---------------- */
+    --abyss:     #040A15;   /* app canvas                  */
+    --deep:      #071122;   /* recessed / sidebar          */
+    --panel:     #0B1C3C;   /* cards, inputs               */
+    --panel-hi:  #102A55;   /* hover, table headers        */
+
+    /* --- Structure ------------------------------------ */
+    --rule:      #16305C;   /* hairlines                   */
+    --rule-hi:   #24528F;   /* emphasised borders          */
+
+    /* --- Text ----------------------------------------- */
+    --text:      #E6E6E6;
+    --muted:     #93AACB;
+    --dim:       #5E7BA3;
+
+    /* --- Accents -------------------------------------- */
+    --azure:     #2878BD;   /* primary                     */
+    --sky:       #70B0E0;   /* light blue                  */
+    --gold:      #FCB714;   /* signal / warning            */
+    --teal:      #16C79A;   /* positive                    */
+    --coral:     #FF7B72;   /* negative                    */
+    --violet:    #A78BFA;   /* categorical                 */
+
+    /* --- Accent washes -------------------------------- */
+    --azure-wash:  rgba(40, 120, 189, 0.14);
+    --azure-edge:  rgba(40, 120, 189, 0.45);
+    --gold-wash:   rgba(252, 183, 20, 0.13);
+    --teal-wash:   rgba(22, 199, 154, 0.13);
+    --coral-wash:  rgba(255, 123, 114, 0.13);
+    --violet-wash: rgba(167, 139, 250, 0.13);
+
+    /* --- Glow ----------------------------------------- */
+    --lift: 0 1px 0 rgba(255, 255, 255, .04) inset,
+            0 8px 24px rgba(0, 0, 0, .45);
+
+    /* --- Type ----------------------------------------- */
+    --serif: 'IBM Plex Serif', Georgia, serif;
+    --sans:  'IBM Plex Sans', -apple-system, sans-serif;
+    --mono:  'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+
+    /* --- Geometry ------------------------------------- */
+    --r-sm: 5px;
+    --r-md: 9px;
+    --r-lg: 14px;
 }
 
+
+/* ---------------------------------------------------------
+   ALTERNATE PRESET — "MERIDIAN FAINT"
+   Softer, lower contrast, less saturated. To use it, delete
+   the opening slash-star and closing star-slash below.
+   ---------------------------------------------------------
+
+:root {
+    --abyss:     #0B1220;
+    --deep:      #101A2C;
+    --panel:     #16233C;
+    --panel-hi:  #1E2F4E;
+    --rule:      #26385A;
+    --rule-hi:   #3A567E;
+    --text:      #DCE4F0;
+    --muted:     #94A6C4;
+    --dim:       #64789B;
+    --azure:     #5B93C9;
+    --sky:       #92C0E4;
+    --gold:      #E0B45C;
+    --teal:      #63BFA4;
+    --coral:     #E29A93;
+    --violet:    #A99BD4;
+    --azure-wash:  rgba(91, 147, 201, 0.13);
+    --azure-edge:  rgba(91, 147, 201, 0.38);
+    --gold-wash:   rgba(224, 180, 92, 0.12);
+    --teal-wash:   rgba(99, 191, 164, 0.12);
+    --coral-wash:  rgba(226, 154, 147, 0.12);
+    --violet-wash: rgba(169, 155, 212, 0.12);
+}
+
+--------------------------------------------------------- */
+
+
 /* =========================================================
-   GENERAL DASHBOARD CARD STYLE
+   2. CANVAS
    ========================================================= */
 
-.dashboard-card {
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+html, body,
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background: var(--abyss);
+    font-family: var(--sans);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
 }
 
+/* A very slow radial wash keeps a flat navy from looking dead.
+   Same trick the reference uses with its circuit texture. */
+[data-testid="stAppViewContainer"]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(900px 520px at 18% -8%,
+            rgba(40, 120, 189, .13), transparent 62%),
+        radial-gradient(760px 460px at 92% 4%,
+            rgba(167, 139, 250, .08), transparent 60%);
+    z-index: 0;
+}
+
+[data-testid="stHeader"] {
+    background: rgba(4, 10, 21, .82);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+}
+
+.main .block-container,
+[data-testid="stMainBlockContainer"] {
+    max-width: 1280px;
+    padding: 2.4rem 3rem 5rem 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+footer { visibility: hidden; }
+
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--abyss); }
+::-webkit-scrollbar-thumb {
+    background: var(--rule);
+    border-radius: 10px;
+    border: 3px solid var(--abyss);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--rule-hi); }
+
+
 /* =========================================================
-   HEADINGS
+   3. TYPOGRAPHY
    ========================================================= */
 
 h1, h2, h3 {
-    color: #f8fafc !important;
+    font-family: var(--serif) !important;
+    color: #FFFFFF !important;
+    letter-spacing: -0.015em;
 }
 
-/* Normal text */
-p {
-    color: #e2e8f0;
+h1 { font-size: 2.5rem !important; font-weight: 600 !important; line-height: 1.15 !important; }
+h2 { font-size: 1.55rem !important; font-weight: 600 !important; margin-top: 2.2rem !important; }
+h3 { font-size: 1.18rem !important; font-weight: 600 !important; }
+
+h4, h5, h6 {
+    font-family: var(--sans) !important;
+    color: var(--text) !important;
+    font-weight: 600 !important;
 }
+
+p, li { color: var(--muted); font-size: .94rem; line-height: 1.65; }
+
+strong, b { color: #FFFFFF; font-weight: 600; }
+
+a { color: var(--sky) !important; text-decoration: none; }
+a:hover { color: var(--gold) !important; text-decoration: underline; }
+
+code, kbd {
+    font-family: var(--mono) !important;
+    background: var(--panel-hi) !important;
+    color: var(--sky) !important;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    padding: 1px 6px;
+    font-size: .85em;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+    font-family: var(--mono);
+    font-size: .72rem !important;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--dim) !important;
+}
+
 
 /* =========================================================
-   DIVIDERS
+   4. SECTION RULES
+   ---------------------------------------------------------
+   Headings sit on a hairline with a short blue-to-gold tick,
+   echoing the reference's banded header.
    ========================================================= */
 
-hr {
-    border-color: #334155 !important;
+.main h2 {
+    padding-bottom: .6rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+}
+
+.main h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 68px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--azure), var(--gold));
+    border-radius: 2px;
+}
+
+hr, [data-testid="stDivider"] hr {
+    border: none !important;
+    border-top: 1px solid var(--rule) !important;
+    margin: 2.1rem 0 !important;
+}
+
+
+/* =========================================================
+   5. PAGE HEADER  (components/headers.py)
+   ========================================================= */
+
+.sda-header {
+    position: relative;
+    background: linear-gradient(135deg,
+        var(--panel) 0%, var(--deep) 55%, var(--abyss) 100%);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-lg);
+    padding: 2rem 2.2rem 1.9rem 2.2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--lift);
+    overflow: hidden;
+}
+
+.sda-header::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg,
+        var(--azure), var(--sky) 45%, var(--gold));
+}
+
+.sda-header::after {
+    content: "";
+    position: absolute;
+    right: -60px; top: -80px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(40, 120, 189, .22), transparent 68%);
+    pointer-events: none;
+}
+
+.sda-header__eyebrow {
+    font-family: var(--mono);
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .8rem;
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+}
+
+.sda-header__eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--rule-hi), transparent);
+}
+
+.sda-header__title {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #FFFFFF;
+    margin: 0 0 .5rem 0;
+    letter-spacing: -.02em;
+    position: relative;
+    z-index: 1;
+}
+
+.sda-header__sub {
+    font-family: var(--sans);
+    font-size: .98rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin: 0;
+    max-width: 62ch;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   6. METRIC CARDS
+   ---------------------------------------------------------
+   Each card carries a tone. The tone is assigned by meaning
+   in metric_cards.py, not decoration — missing values read
+   gold, duplicates read coral, counts read azure.
+   ========================================================= */
+
+.sda-metric {
+    position: relative;
+    background: linear-gradient(160deg, var(--panel), var(--deep));
+    border: 1px solid var(--rule);
+    border-radius: var(--r-md);
+    padding: 1.15rem 1.2rem 1.2rem 1.4rem;
+    overflow: hidden;
+    box-shadow: var(--lift);
+    transition: transform .18s ease, border-color .18s ease;
+    --tone: var(--azure);
+    --tone-wash: var(--azure-wash);
+}
+
+.sda-metric::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--tone);
+}
+
+.sda-metric::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: var(--tone-wash);
+    pointer-events: none;
+}
+
+.sda-metric:hover {
+    transform: translateY(-2px);
+    border-color: var(--rule-hi);
+}
+
+.sda-metric--azure  { --tone: var(--azure);  --tone-wash: var(--azure-wash);  }
+.sda-metric--sky    { --tone: var(--sky);    --tone-wash: var(--azure-wash);  }
+.sda-metric--gold   { --tone: var(--gold);   --tone-wash: var(--gold-wash);   }
+.sda-metric--teal   { --tone: var(--teal);   --tone-wash: var(--teal-wash);   }
+.sda-metric--coral  { --tone: var(--coral);  --tone-wash: var(--coral-wash);  }
+.sda-metric--violet { --tone: var(--violet); --tone-wash: var(--violet-wash); }
+
+.sda-metric__label {
+    font-family: var(--mono);
+    font-size: .67rem;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--tone);
+    margin: 0 0 .55rem 0;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.sda-metric__value {
+    font-family: var(--mono);
+    font-size: 1.85rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1;
+    margin: 0;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 1;
+}
+
+.sda-metric__unit {
+    font-family: var(--mono);
+    font-size: .78rem;
+    color: var(--muted);
+    margin-left: .3rem;
+    font-weight: 400;
+}
+
+/* Native st.metric — matched */
+
+[data-testid="stMetric"] {
+    background: linear-gradient(160deg, var(--panel), var(--deep)) !important;
+    border: 1px solid var(--rule) !important;
+    border-left: 3px solid var(--azure) !important;
+    border-radius: var(--r-md) !important;
+    padding: 1.05rem 1.2rem !important;
+    box-shadow: var(--lift) !important;
+}
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p {
+    font-family: var(--mono) !important;
+    font-size: .67rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .15em !important;
+    text-transform: uppercase !important;
+    color: var(--sky) !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: var(--mono) !important;
+    font-size: 1.8rem !important;
+    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-testid="stMetricDelta"] {
+    font-family: var(--mono) !important;
+    font-size: .78rem !important;
+}
+
+
+/* =========================================================
+   7. BUTTONS
+   ========================================================= */
+
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    width: 100%;
+    min-height: 46px;
+    background: linear-gradient(160deg, var(--panel), var(--deep)) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: var(--r-md) !important;
+    font-family: var(--sans) !important;
+    font-size: .88rem !important;
+    font-weight: 500 !important;
+    padding: .7rem 1.1rem !important;
+    box-shadow: var(--lift) !important;
+    transition: all .18s cubic-bezier(.4, 0, .2, 1);
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: linear-gradient(160deg, var(--panel-hi), var(--panel)) !important;
+    border-color: var(--azure) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 8px 26px rgba(40, 120, 189, .3) !important;
+    transform: translateY(-2px);
+}
+
+.stButton > button:active { transform: translateY(0); }
+
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+}
+
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primary"] {
+    background: linear-gradient(135deg, var(--azure), #1E5E96) !important;
+    color: #FFFFFF !important;
+    border-color: var(--sky) !important;
+    font-weight: 600 !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #3389D0, var(--azure)) !important;
+}
+
+.stDownloadButton > button {
+    border-color: var(--teal) !important;
+}
+
+.stDownloadButton > button:hover {
+    border-color: var(--teal) !important;
+    color: var(--teal) !important;
+    box-shadow: 0 8px 26px rgba(22, 199, 154, .25) !important;
+}
+
+
+/* =========================================================
+   8. SIDEBAR
+   ========================================================= */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, var(--deep), var(--abyss));
+    border-right: 1px solid var(--rule);
+}
+
+[data-testid="stSidebar"] > div { padding-top: 1.2rem; }
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    font-family: var(--serif) !important;
+    font-size: 1.05rem !important;
+    color: #FFFFFF !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    font-size: .64rem !important;
+    color: var(--dim) !important;
+}
+
+[data-testid="stSidebarNav"] a,
+[data-testid="stSidebarNavLink"] {
+    font-family: var(--sans) !important;
+    font-size: .87rem !important;
+    color: var(--muted) !important;
+    border-radius: var(--r-sm) !important;
+    border-left: 3px solid transparent !important;
+    padding: .45rem .7rem !important;
+    margin: 2px 0 !important;
+    transition: all .15s ease;
+}
+
+[data-testid="stSidebarNav"] a:hover,
+[data-testid="stSidebarNavLink"]:hover {
+    background: var(--panel) !important;
+    color: #FFFFFF !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"],
+[data-testid="stSidebarNavLink"][aria-current="page"] {
+    background: linear-gradient(90deg, var(--azure-wash), transparent) !important;
+    border-left: 3px solid var(--azure) !important;
+    color: var(--sky) !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] span,
+[data-testid="stSidebarNav"] a[aria-current="page"] p {
+    color: var(--sky) !important;
+}
+
+[data-testid="stSidebar"] img {
+    border-radius: var(--r-md) !important;
+    border: 1px solid var(--rule);
+}
+
+
+/* =========================================================
+   9. DATAFRAMES & TABLES
+   ========================================================= */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    border: 1px solid var(--rule);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: var(--lift);
+}
+
+[data-testid="stDataFrame"] * {
+    font-family: var(--mono) !important;
+    font-size: .8rem !important;
+}
+
+[data-testid="stTable"] th {
+    background: var(--panel-hi) !important;
+    color: var(--sky) !important;
+    font-family: var(--mono) !important;
+    font-size: .68rem !important;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--rule-hi) !important;
+}
+
+[data-testid="stTable"] td {
+    font-family: var(--mono) !important;
+    font-size: .82rem !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--rule) !important;
+}
+
+[data-testid="stTable"] tr:hover td { background: var(--panel) !important; }
+
+
+/* =========================================================
+   10. INPUTS
+   ========================================================= */
+
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stTextArea"] textarea {
+    background: var(--panel) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: var(--r-md) !important;
+    font-family: var(--mono) !important;
+    font-size: .85rem !important;
+}
+
+[data-testid="stTextInput"] input:focus,
+[data-testid="stNumberInput"] input:focus {
+    border-color: var(--azure) !important;
+    box-shadow: 0 0 0 3px var(--azure-wash) !important;
+}
+
+[data-baseweb="select"] > div {
+    background: var(--panel) !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: var(--r-md) !important;
+    font-family: var(--sans) !important;
+    font-size: .87rem !important;
+}
+
+[data-baseweb="select"] > div:hover { border-color: var(--rule-hi) !important; }
+
+[data-baseweb="popover"] ul,
+[data-baseweb="menu"] {
+    background: var(--panel) !important;
+    border: 1px solid var(--rule-hi) !important;
+    border-radius: var(--r-md) !important;
+}
+
+[data-baseweb="menu"] li:hover {
+    background: var(--azure-wash) !important;
+    color: var(--sky) !important;
+}
+
+[data-baseweb="tag"] {
+    background: var(--azure-wash) !important;
+    border: 1px solid var(--azure-edge) !important;
+    color: var(--sky) !important;
+    border-radius: var(--r-sm) !important;
+    font-family: var(--mono) !important;
+    font-size: .75rem !important;
+}
+
+.stSelectbox label, .stMultiSelect label,
+.stTextInput label, .stNumberInput label,
+.stSlider label, .stRadio label,
+.stFileUploader label, .stCheckbox label {
+    font-family: var(--mono) !important;
+    font-size: .69rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+    color: var(--sky) !important;
+}
+
+[data-testid="stSlider"] [role="slider"] {
+    background: var(--azure) !important;
+    border-color: var(--sky) !important;
+}
+
+
+/* =========================================================
+   11. FILE UPLOADER
+   ========================================================= */
+
+[data-testid="stFileUploaderDropzone"] {
+    background: linear-gradient(160deg, var(--panel), var(--deep)) !important;
+    border: 1px dashed var(--rule-hi) !important;
+    border-radius: var(--r-lg) !important;
+    padding: 2.2rem 1.5rem !important;
+    transition: all .2s ease;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--azure) !important;
+    background: var(--panel-hi) !important;
+    box-shadow: 0 0 0 4px var(--azure-wash) !important;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] span,
+[data-testid="stFileUploaderDropzoneInstructions"] small {
+    font-family: var(--mono) !important;
+    font-size: .75rem !important;
+    color: var(--muted) !important;
+}
+
+[data-testid="stFileUploaderFile"] {
+    background: var(--panel) !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: var(--r-md) !important;
+    font-family: var(--mono) !important;
+}
+
+
+/* =========================================================
+   12. ALERTS — the colour actually shows here
+   ========================================================= */
+
+[data-testid="stAlert"] {
+    border-radius: var(--r-md) !important;
+    border: 1px solid var(--rule) !important;
+    background: var(--panel) !important;
+    padding: .9rem 1.15rem !important;
+    box-shadow: var(--lift) !important;
+}
+
+[data-testid="stAlert"] p {
+    font-size: .88rem !important;
+    color: var(--text) !important;
+}
+
+/* Info — azure */
+[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]),
+[data-testid="stAlertContentInfo"] {
+    border-left: 4px solid var(--azure) !important;
+    background: linear-gradient(90deg,
+        var(--azure-wash), transparent 55%) !important;
+}
+
+/* Success — teal */
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]),
+[data-testid="stAlertContentSuccess"] {
+    border-left: 4px solid var(--teal) !important;
+    background: linear-gradient(90deg,
+        var(--teal-wash), transparent 55%) !important;
+}
+
+/* Warning — gold */
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]),
+[data-testid="stAlertContentWarning"] {
+    border-left: 4px solid var(--gold) !important;
+    background: linear-gradient(90deg,
+        var(--gold-wash), transparent 55%) !important;
+}
+
+/* Error — coral */
+[data-testid="stAlert"]:has([data-testid="stAlertContentError"]),
+[data-testid="stAlertContentError"] {
+    border-left: 4px solid var(--coral) !important;
+    background: linear-gradient(90deg,
+        var(--coral-wash), transparent 55%) !important;
+}
+
+/* Fallback for Streamlit builds without the *Content* testids */
+div[data-baseweb="notification"] {
+    background: var(--panel) !important;
+    border: 1px solid var(--rule) !important;
+    border-left: 4px solid var(--azure) !important;
+    border-radius: var(--r-md) !important;
+}
+
+
+/* =========================================================
+   13. TABS & EXPANDERS
+   ========================================================= */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: transparent !important;
+    font-family: var(--mono) !important;
+    font-size: .74rem !important;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted) !important;
+    padding: .65rem 1.1rem !important;
+    border-bottom: 2px solid transparent !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--sky) !important;
+    border-bottom: 2px solid var(--azure) !important;
+    background: var(--azure-wash) !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] { display: none; }
+
+[data-testid="stExpander"] {
+    border: 1px solid var(--rule) !important;
+    border-radius: var(--r-md) !important;
+    background: var(--panel) !important;
+}
+
+[data-testid="stExpander"] summary {
+    font-family: var(--sans) !important;
+    font-size: .88rem !important;
+    font-weight: 500 !important;
+    color: var(--text) !important;
+}
+
+[data-testid="stExpander"] summary:hover { color: var(--sky) !important; }
+
+
+/* =========================================================
+   14. CHART CONTAINERS
+   ========================================================= */
+
+[data-testid="stPlotlyChart"],
+[data-testid="stPyplotChart"] {
+    background: linear-gradient(160deg, var(--panel), var(--deep));
+    border: 1px solid var(--rule);
+    border-radius: var(--r-md);
+    padding: .7rem;
+    box-shadow: var(--lift);
+}
+
+[data-testid="stProgress"] > div > div > div {
+    background: linear-gradient(90deg, var(--azure), var(--sky)) !important;
+}
+
+
+/* =========================================================
+   15. UTILITIES
+   ========================================================= */
+
+.sda-panel {
+    background: linear-gradient(160deg, var(--panel), var(--deep));
+    border: 1px solid var(--rule);
+    border-radius: var(--r-lg);
+    padding: 1.5rem 1.7rem;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--lift);
+}
+
+.sda-footer {
+    text-align: center;
+    padding: 2.2rem 0 1rem 0;
+    border-top: 1px solid var(--rule);
+    margin-top: 3rem;
+}
+
+.sda-footer__mark {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 .4rem 0;
+}
+
+.sda-footer__tag {
+    font-family: var(--mono);
+    font-size: .66rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin: 0;
+}
+
+.sda-footer__rule {
+    width: 68px;
+    height: 2px;
+    margin: 0 auto .9rem auto;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--azure), var(--gold));
+}
+
+
+/* =========================================================
+   16. RESPONSIVE + ACCESSIBILITY
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .main .block-container,
+    [data-testid="stMainBlockContainer"] {
+        padding: 1.5rem 1.1rem 3rem 1.1rem;
+    }
+
+    .sda-header { padding: 1.4rem 1.3rem; }
+    h1, .sda-header__title { font-size: 1.85rem !important; }
+    h2 { font-size: 1.28rem !important; }
+
+    .sda-metric__value,
+    [data-testid="stMetricValue"] { font-size: 1.4rem !important; }
+}
+
+*:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    .stButton > button:hover,
+    .sda-metric:hover { transform: none !important; }
+}
+
+
+/* =========================================================
+   17. SIDEBAR BRAND LOCKUP
+   ---------------------------------------------------------
+   Mark plus wordmark, rendered once at module level in app.py
+   so every page carries it. Replaces the old 180px logo image
+   that only appeared on Home and repeated the page title.
+   ========================================================= */
+
+.sda-brand {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .25rem .2rem 1rem .2rem;
+    margin-bottom: .6rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.sda-brand__mark {
+    flex-shrink: 0;
+    filter: drop-shadow(0 3px 10px rgba(40, 120, 189, .35));
+}
+
+.sda-brand__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sda-brand__name {
+    font-family: var(--serif);
+    font-size: .95rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+}
+
+.sda-brand__kicker {
+    font-family: var(--mono);
+    font-size: .56rem;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: .18rem;
+}
+
+
+/* =========================================================
+   18. HOME HERO
+   ========================================================= */
+
+.sda-hero {
+    position: relative;
+    text-align: center;
+    background:
+        linear-gradient(150deg,
+            var(--panel) 0%, var(--deep) 52%, var(--abyss) 100%);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    padding: 3.2rem 2rem 2.8rem 2rem;
+    margin-bottom: 2.4rem;
+    overflow: hidden;
+    box-shadow: var(--lift);
+}
+
+.sda-hero__glow {
+    position: absolute;
+    left: 50%;
+    top: -190px;
+    width: 620px;
+    height: 380px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center,
+        rgba(40, 120, 189, .3), transparent 66%);
+    pointer-events: none;
+}
+
+.sda-hero__mark {
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1.3rem;
+    filter: drop-shadow(0 12px 34px rgba(40, 120, 189, .45));
+}
+
+.sda-hero__title {
+    position: relative;
+    z-index: 1;
+    font-family: var(--serif) !important;
+    font-size: 3.1rem !important;
+    font-weight: 700 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.03em;
+    color: #FFFFFF !important;
+    margin: 0 0 .8rem 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.sda-hero__title::after { display: none !important; }
+
+.sda-hero__accent {
+    background: linear-gradient(100deg,
+        var(--sky) 10%, var(--azure) 45%, var(--gold) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sda-hero__tagline {
+    position: relative;
+    z-index: 1;
+    font-family: var(--sans);
+    font-size: 1.02rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 60ch;
+    margin: 0 auto;
+}
+
+.sda-hero__chips {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    margin-top: 1.6rem;
+}
+
+.sda-chip {
+    font-family: var(--mono);
+    font-size: .66rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sky);
+    background: var(--azure-wash);
+    border: 1px solid var(--azure-edge);
+    border-radius: 999px;
+    padding: .34rem .85rem;
+}
+
+/* --- Compact variant, shown once data is loaded --------- */
+
+.sda-hero--compact {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-align: left;
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1.8rem;
+    border-radius: var(--r-lg);
+}
+
+.sda-hero--compact .sda-hero__mark {
+    margin-bottom: 0;
+}
+
+.sda-hero__title--sm {
+    font-size: 1.75rem !important;
+    margin: 0 0 .2rem 0 !important;
+}
+
+.sda-hero__tagline--sm {
+    font-family: var(--mono);
+    font-size: .78rem;
+    letter-spacing: .04em;
+    margin: 0;
+    max-width: none;
+}
+
+
+/* =========================================================
+   19. WORKFLOW STEPS
+   ---------------------------------------------------------
+   Numbered because upload -> clean -> analyze -> export is a
+   real sequence. The connecting rule reinforces the order.
+   ========================================================= */
+
+.sda-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: .8rem;
+}
+
+.sda-step {
+    position: relative;
+    padding: 1.3rem 1.2rem 1.4rem 1.2rem;
+    background: linear-gradient(160deg, var(--panel), var(--deep));
+    border: 1px solid var(--rule);
+    border-radius: var(--r-md);
+    box-shadow: var(--lift);
+    transition: border-color .18s ease, transform .18s ease;
+}
+
+.sda-step:hover {
+    border-color: var(--rule-hi);
+    transform: translateY(-2px);
+}
+
+/* Connector between consecutive steps */
+.sda-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -1rem;
+    top: 2.05rem;
+    width: 1rem;
+    height: 1px;
+    background: var(--rule-hi);
+}
+
+.sda-step__num {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--azure);
+    margin-bottom: .7rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.sda-step:nth-child(2) .sda-step__num { color: var(--sky); }
+.sda-step:nth-child(3) .sda-step__num { color: var(--teal); }
+.sda-step:nth-child(4) .sda-step__num { color: var(--gold); }
+
+.sda-step__title {
+    font-family: var(--sans) !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    margin: 0 0 .35rem 0 !important;
+}
+
+.sda-step__desc {
+    font-size: .84rem;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 0;
+}
+
+
+/* =========================================================
+   20. FEATURE GRID
+   ========================================================= */
+
+.sda-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.sda-feature {
+    position: relative;
+    padding: 1.4rem 1.3rem;
+    background: linear-gradient(160deg, var(--panel), var(--deep));
+    border: 1px solid var(--rule);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: var(--lift);
+    transition: border-color .18s ease, transform .18s ease;
+    --tone: var(--azure);
+    --tone-wash: var(--azure-wash);
+}
+
+.sda-feature:hover {
+    border-color: var(--rule-hi);
+    transform: translateY(-3px);
+}
+
+.sda-feature::after {
+    content: "";
+    position: absolute;
+    right: -50px;
+    top: -50px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--tone-wash);
+    pointer-events: none;
+}
+
+.sda-feature__bar {
+    display: block;
+    width: 30px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--tone);
+    margin-bottom: .9rem;
+}
+
+.sda-feature--azure  { --tone: var(--azure);  --tone-wash: var(--azure-wash);  }
+.sda-feature--sky    { --tone: var(--sky);    --tone-wash: var(--azure-wash);  }
+.sda-feature--gold   { --tone: var(--gold);   --tone-wash: var(--gold-wash);   }
+.sda-feature--teal   { --tone: var(--teal);   --tone-wash: var(--teal-wash);   }
+.sda-feature--coral  { --tone: var(--coral);  --tone-wash: var(--coral-wash);  }
+.sda-feature--violet { --tone: var(--violet); --tone-wash: var(--violet-wash); }
+
+.sda-feature__title {
+    position: relative;
+    z-index: 1;
+    font-family: var(--sans) !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    margin: 0 0 .4rem 0 !important;
+}
+
+.sda-feature__desc {
+    position: relative;
+    z-index: 1;
+    font-size: .84rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+}
+
+
+/* =========================================================
+   21. HOME RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .sda-steps { grid-template-columns: repeat(2, 1fr); }
+    .sda-features { grid-template-columns: repeat(2, 1fr); }
+    .sda-step:not(:last-child)::after { display: none; }
+}
+
+@media (max-width: 640px) {
+
+    .sda-hero { padding: 2.2rem 1.2rem 2rem 1.2rem; }
+    .sda-hero__title { font-size: 2.1rem !important; }
+    .sda-hero__tagline { font-size: .92rem; }
+
+    .sda-hero--compact {
+        flex-direction: column;
+        text-align: center;
+        gap: .8rem;
+    }
+
+    .sda-steps,
+    .sda-features { grid-template-columns: 1fr; }
 }

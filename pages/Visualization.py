@@ -1,5 +1,6 @@
 import streamlit as st
 
+from components.headers import footer
 from utils.charts import (
     get_numeric_columns,
     get_categorical_columns,
@@ -624,23 +625,4 @@ st.divider()
 # FOOTER
 # =========================================================
 
-st.markdown(
-    """
-    <div style="
-        text-align:center;
-        padding:20px;
-        opacity:0.7;
-    ">
-
-        📊 <b>Smart Data Analyzer</b>
-
-        <br>
-
-        <span style="font-size:13px;">
-            Analyze • Visualize • Understand
-        </span>
-
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+footer("Analyze · Visualize · Understand")

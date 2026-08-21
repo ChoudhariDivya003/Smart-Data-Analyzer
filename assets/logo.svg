@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Smart Data Analyzer">
+  <defs>
+    <linearGradient id="sdaTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#122A52"/>
+      <stop offset="55%" stop-color="#0B1C3C"/>
+      <stop offset="100%" stop-color="#061223"/>
+    </linearGradient>
+    <linearGradient id="sdaEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2878BD"/>
+      <stop offset="60%" stop-color="#70B0E0"/>
+      <stop offset="100%" stop-color="#FCB714"/>
+    </linearGradient>
+    <linearGradient id="sdaBarA" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1B4F8C"/>
+      <stop offset="100%" stop-color="#2878BD"/>
+    </linearGradient>
+    <linearGradient id="sdaBarB" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#2878BD"/>
+      <stop offset="100%" stop-color="#70B0E0"/>
+    </linearGradient>
+    <linearGradient id="sdaBarC" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#70B0E0"/>
+      <stop offset="100%" stop-color="#C4E2F7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- tile -->
+  <rect x="2" y="2" width="96" height="96" rx="24"
+        fill="url(#sdaTile)" stroke="url(#sdaEdge)" stroke-width="2"/>
+
+  <!-- baseline -->
+  <line x1="22" y1="75" x2="78" y2="75"
+        stroke="#24528F" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- ascending bars: the measurement -->
+  <rect x="24" y="52" width="13" height="23" rx="3.5" fill="url(#sdaBarA)"/>
+  <rect x="43.5" y="40" width="13" height="35" rx="3.5" fill="url(#sdaBarB)"/>
+  <rect x="63" y="28" width="13" height="47" rx="3.5" fill="url(#sdaBarC)"/>
+
+  <!-- trend across the bars -->
+  <polyline points="30.5,46 50,34 69.5,22"
+            fill="none" stroke="#FCB714" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- current reading -->
+  <circle cx="69.5" cy="22" r="5.2" fill="#040A15"/>
+  <circle cx="69.5" cy="22" r="4" fill="#FCB714"/>
+</svg>
